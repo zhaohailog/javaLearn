@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+<!--    1.开辟context命名空间（nameSpace）-->
+<!--    2.配置读取properties文件-->
+
+<!--    注意事项：-->
+<!--    classpath*:*.properties 表示所有properties文件，哪怕是三方的jar包-->
+<!--    classpath:*.properties 表示本工程中所有的properties文件-->
+<!--    location="jdbc.properties jdbc1.properties" 表示加载两个，中间用空格隔开-->
+<!--    system-properties-mode="NEVER" 表示忽略系统的key,避免文件中的被顶-->
+    <context:property-placeholder location="classpath*:*.properties" system-properties-mode="NEVER" />
+
+
+<!--    读取properties文件的内容的时候，${}-->
+<!--    lazy-init : 是否延迟加载-->
+    <bean id="dataSource" class="com.alibaba.druid.pool.DruidDataSource" lazy-init="true">
+        <property name="driverClassName" value="${jdbc.driver}" />
+        <property name="url" value="${jdbc.url}" />
+        <property name="username" value="${jdbc.username}" />
+        <property name="password" value="${jdbc.password}" />
+    </bean>
+
+
+    <bean id="bookDao" class="BookDaoImpl">
+        <property name="daoURL" value="${jdbc.url}" />
+    </bean>
+</beans>

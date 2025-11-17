@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gongchuang.mapper.UserMapper">
+<!--    去不查询-->
+    <select id="selectAll" resultType="com.gongchuang.User">
+        select * from tb_user
+    </select>
+<!--    条件查询-->
+    <select id="selectById" resultType="com.gongchuang.pojo.Brand">
+        select * from tb_brand where id = #id
+    </select>
+<!--    多条件查询-->
+
+</mapper>

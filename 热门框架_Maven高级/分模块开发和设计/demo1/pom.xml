@@ -1,0 +1,41 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.gongchuang</groupId>
+  <artifactId>demo1</artifactId>
+  <version>1.0-SNAPSHOT</version>
+<!--  继承父模块-->
+  <parent>
+    <groupId>com.gongchuang</groupId>
+    <artifactId>demo_father</artifactId>
+    <version>1.0-SNAPSHOT</version>
+      <relativePath>../demo_father/pom.xml</relativePath>
+  </parent>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+
+      <scope>test</scope>
+<!--      可选依赖，别人用你的时候，这个你依赖的依赖对于那个人不透明-->
+      <optional>true</optional>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+<!--        这个插件用来处理打包出现缺少web.xml的情况-->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

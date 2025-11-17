@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"  ?><!-- 固定格式，第一行，第一列，version="1.0" 固定  -->
+<!--标签可以自定义-->
+<Students>
+    <Student id="1">
+        <name>张三</name>
+        <age>18</age>
+    </Student>
+    <Student id="2">
+        <name>李四</name>
+        <age>19</age>
+    </Student>
+</Students>

@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/ssm_db
+    password: 1475774058
+    username: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+

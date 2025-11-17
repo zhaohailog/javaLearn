@@ -1,0 +1,11 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: eureka  # 项目名称
+eureka:
+  client:
+    register-with-eureka: true    # 默认是 false，改成 true（配置这个默认自己也成为实例）
+    fetch-registry: true          # 默认是 false，改成 true（配置这个默认自己也成为实例）
+    service-url:
+      defaultZone: http://127.0.0.1:8083/eureka  # eureka服务地址

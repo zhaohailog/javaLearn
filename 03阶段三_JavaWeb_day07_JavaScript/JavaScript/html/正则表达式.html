@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript正则表达式</title>
+<!--    输入框-->
+    <input type="text" name="username" id="username">
+    <input type="text" name="password" id="password">
+
+</head>
+<body>
+
+<script !src="">
+    /*
+    *  正则表达式
+    *
+    * */
+    // 创建方式1
+    let reg = /^\w{6,12}$/ // 单词字符串至少6到12位
+    // 创建方式2
+    let reg1 = new RegExp("^\\w{6,12}$")
+
+    // test方法，验证是否符合正则
+    let str = '2121234'
+    let b = reg1.test(str);
+    // alert(b)
+
+
+    /*
+    *  正则语法
+    *  -- 单个
+    *  ^ : 开始
+    *  $ : 结束
+    *  [] : 表示其中任意一个
+    *  \w : 单词字符和_中的一个（[0-9a-zA-Z_]）
+    *  \d : 任意一个数字 ([0,9])
+    *
+    * -- 量词
+    * + ： 至少一个
+    * * ： 0个或多个
+    * ？： 0个或1个
+    * {n}: n个
+    * {n,}: 至少n个
+    * {n,m}: 至少n个，至多m个，包含
+    *
+    * */
+
+    // 练习：
+    // 正则要求：输入的内容只能6到12位的数字或者字母
+    let reg3 = /^[0-9a-zA-Z]{6,12}$/ // 正则
+    let reg4 = /^\w{6,12}$/
+    let elementById = document.getElementById("username"); // 获取对应元素（id）
+    // alert(elementById)
+    // 失去焦点方法绑定
+    elementById.onblur = function (){
+        let usernameValue = elementById.value.trim() // 获取输入框内容
+
+        alert(reg4.test(usernameValue)) // 弹框验证对错，true或者false
+    }
+
+
+    // 练习2： 手机号验证，第一位1，全是数字，11位一共
+    let reg5 = /^[1]\d{10}$/
+    let passwordElement = document.getElementById("password"); // 获取对应元素（id）
+    // alert(elementById)
+    // 失去焦点方法绑定
+    passwordElement.onblur = function (){
+        let usernameValue = passwordElement.value.trim() // 获取输入框内容
+
+        alert(reg5.test(usernameValue)) // 弹框验证对错，true或者false
+    }
+
+</script>
+
+</body>
+</html>

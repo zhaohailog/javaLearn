@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="bookDao" class="com.gongchuang.dao.impl.BookDaoImpl" >
+<!--        集合注入 -->
+<!--      1.数组  -->
+        <property name="array" >
+            <array>
+                <value>100</value>
+                <value>200</value>
+                <value>300</value>
+            </array>
+        </property>
+<!--        2.List-->
+        <property name="list" >
+            <list>
+                <value>400</value>
+                <value>500</value>
+                <value>600</value>
+            </list>
+        </property>
+<!--        3.Set-->
+<property name="set">
+    <set>
+        <value>700</value>
+        <value>800</value>
+        <value>900</value>
+    </set>
+</property>
+<!--        Map-->
+        <property name="map" >
+            <map>
+                <entry key="mapKey1" value="mapValue1"></entry>
+                <entry key="mapKey2" value="mapValue2"></entry>
+                <entry key="mapKey3" value="mapValue3"></entry>
+            </map>
+        </property>
+<!--        Properties-->
+        <property name="properties">
+            <props>
+                <prop key="prooertiesKey1">propertiesValue1</prop>
+                <prop key="prooertiesKey2">propertiesValue2</prop>
+                <prop key="prooertiesKey3">propertiesValue3</prop>
+
+            </props>
+        </property>
+    </bean>
+</beans>

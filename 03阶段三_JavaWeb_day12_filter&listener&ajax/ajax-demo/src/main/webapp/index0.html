@@ -1,0 +1,22 @@
+<html>
+<body>
+<h1>ahahhahah~</h1>
+</body>
+<script>
+    // 1.创建核心对象
+    const xhttp = new XMLHttpRequest();
+    // 2.发送请求 method:请求方式  url: 请求接口路径（绝对路径，不是相对路径）
+    xhttp.open("GET", "http://localhost:8080/ajax_demo/registerServlet");
+    xhttp.send();
+    // 3.监听结果（获取前端的结果）
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            if (this.responseText === 'success'){
+                alert('账号已经存在')
+            }
+
+        }
+    };
+
+</script>
+</html>

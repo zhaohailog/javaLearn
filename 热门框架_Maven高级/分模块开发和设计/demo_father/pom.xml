@@ -1,0 +1,133 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+
+    <!--  聚合工程：（root工程）-->
+    <!--  用来管理其它模块的，防止别的工程的代码修改带来编译层的错误,【简化编译】-->
+    <!--  编译的顺序是非依赖（少依赖的）靠前 -->
+    <!--  继承： 和java的类的继承类似，更多的是指依赖的继承。【简化配置】 -->
+    <!--  1（聚合、继承）、将packaging变成pom-->
+
+    <groupId>com.gongchuang</groupId>
+    <artifactId>demo_father</artifactId>
+    <version>1.0-SNAPSHOT</version>
+<!-- 打包方式为Pom -->
+    <packaging>pom</packaging>
+    <!-- 2（聚合）、创建modules标签-->
+    <modules>
+        <!--    子工程（聚合）-->
+        <module>../demo1</module>
+        <module>../demo</module>
+    </modules>
+
+
+    <!--    定义属性-->
+    <!--    版本管理用，相当方便-->
+    <properties>
+        <junit.version>4.13.1</junit.version>
+        <mybatis.version>3.5.17</mybatis.version>
+        <!--        资源文件属性-->
+<!--        <jdbc.url>jdbc:mysql://localhost:3306/ssm_db</jdbc.url>-->
+    </properties>
+<!--    多环境配置-->
+<!--    命令行设置选中环境: mvn install -P env-dev-->
+<profiles>
+<!--    dev环境-->
+    <profile>
+        <id>env_dev</id>
+        <properties>
+
+            <!--        资源文件属性-->
+            <jdbc.url>jdbc:mysql://localhost:3306/ssm_db</jdbc.url>
+        </properties>
+<!--        当前环境设置-->
+        <activation>
+            <activeByDefault>true</activeByDefault>
+        </activation>
+    </profile>
+<!--生产环境-->
+    <profile>
+        <id>env_pro</id>
+        <properties>
+
+            <!--        资源文件属性-->
+            <jdbc.url>jdbc:mysql://localhost:3306/ssm_db</jdbc.url>
+        </properties>
+    </profile>
+<!--测试环境-->
+    <profile>
+        <id>env_test</id>
+        <properties>
+
+            <!--        资源文件属性-->
+            <jdbc.url>jdbc:mysql://localhost:3306/ssm_db</jdbc.url>
+        </properties>
+    </profile>
+</profiles>
+
+    <!--    依赖管理（继承）-->
+    <!--    子工程都会继承的依赖-->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>3.5.17</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis-spring</artifactId>
+            <version>3.0.4</version>
+        </dependency>
+    </dependencies>
+
+
+    <!--    依赖管理，子工程可能继承的依赖-->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>6.2.9</version>
+            </dependency>
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <!--            属性定义版本-->
+                <!--            格式 ${属性}-->
+                <!--            ${junit.version}-->
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+
+    <!--        资源文件属性-->
+    <!--    资源文件可以解析-->
+    <build>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
+
+<!--    私服配置-->
+<distributionManagement>
+<!--    生产-->
+    <repository>
+        <id>daohe-release</id>
+        <url>http://localhost:8081/repository/daohe-release/</url>
+    </repository>
+<!--快照-->
+    <snapshotRepository>
+        <id>daohe-snapshot</id>
+        <url>http://localhost:8081/repository/daohe-snapshot/</url>
+    </snapshotRepository>
+</distributionManagement>
+</project>

@@ -1,0 +1,2 @@
+public @interface Anno2 {
+}

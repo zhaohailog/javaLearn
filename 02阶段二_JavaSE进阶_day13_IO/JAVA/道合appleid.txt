@@ -1,0 +1,197 @@
+
+daohexiaomishu@163.com 王钊 小秘书 开发者密码：Daohe_5g!!  邮箱密码：Daohe5G!  Daoner  com.daoner.ProducteAssistant  道合(根据账号来判断马甲包 DaonerSwiftExtras com.daoner.gongchuang)    【需要换所有人】
+1422843188@qq.com 陈英  道合家   Daohe2018@  DaonerProduct  com.daoner.DaonerProduct
+2390699611@qq.com 孙文兴  驴卡卡   xs125604sX  DaonerDonkey  com.daonerProduct.DaonerDonkey   马甲包判断接口： vest/bag/temporarybakaction
+845367868@qq.com 王超    zQ19900613      乾刷 ( 1.0 DaonerPos com.daoner.daonerqian   没有马甲包    13313414581 zq123456)
+ops@daoner.group 王文胜   Mydaohe678==   个人账号  道合 pro
+
+19235416842@163.com Wff383378  米多多
+13840029307m@sina.cn   密码：Kaopuhuoban2023   靠谱伙伴  bundleId: com.kphb.app   生产账号： 18354274506   123456
+旺铺真商 Bundle Id : com.shiyiWP.WPGJ    com.shiyiWP.WPGJ.NotificationSE
+旺铺管家的bundleid：com.daoner.housekeeper  商户功能 
+旺铺助手的bundleid：com.daoner.assistant         代理功能  乾收宝
+ 
+
+  
+958401312@qq.com	kXzqAAYQRn5Zd 公司账号 道合Pro 团队 ID GAK3KD3Q73
+
+18561350128   Daoner@2019  极光推送的账号密码
+
+
+道合共创 邓白氏 您的账号创建成功，账号ID为268180，初始登录密码为：$aAuAyxE6DFH请及时进行修改，点此进行修改；
+https://blog.csdn.net/qq_38238956/article/details/142555490  邓白氏申请流程
+
+
+
+单位的git项目：
+道合家  驴卡卡 道合 乾刷 乾收宝 道合宝 靠谱伙伴
+
+
+推送配置：
+APS Environment:production（生产环境） - development（测试环境）
+
+
+
+
+
+
+DaonerDonkeyIntegralHomePageViewController DonkeyMinePerformanceViewController  
+   
+
+账户
+
+
+921422331@qq.com 王超  爱卡迷    daohe@Wang2 不用先
+
+
+mineMerchanQueruyWithMcode
+
+
+generateQRCodeWithData // 生成带logo的二维码
+
+禁止录屏和截屏 https://www.jianshu.com/p/06a8fb3aabab
+
+Wi-Fi
+dh2002_5G
+daohe@2023
+
+
+生成银联二维码 请求Url: {baseUrl}/trans/scanPay
+交易结果查询 请求Url: {baseUrl}/trans/payResultQuery
+
+
+No profiles for 'com.daoner.gongchuang' were found
+Xcode couldn't find any iOS App Store provisioning profiles matching 'com.daoner.gongchuang'.  13313414581<绿卡卡 测试>   
+
+@"trade-api/unite-query/api";
+
+
+DaonerAppGuide
+DaonerCircleView
+DaonerHomePage
+DaonerManagePage
+DaonerMinePage  697096
+
+
+
+DSPosTwoBusiHomeTableViewCell  根据返回的字段显示对应的文字 背景色显示喔刷的颜色
+
+
+
+0.钱刷 省市区 定位获取  下面位置不能输入省市区
+1.道和2.0 实名认证  银行卡号输入不可以输入空格  DSBankBranchModel
+
+17636523214  
+
+        <div slot="tabbar-text">我的</div>
+    </tab-bar-item>
+
+4.40  银行名称 支行 钱刷  
+
+bankCardCode DDEquityRealNameViewController
+
+
+
+请输入银行卡号
+
+if (indexPath.row == 0 || indexPath.row == 1) {
+
+
+
+道和 pro  13061300077 1234567   19528222528
+   
+        #warning("啊哈哈哈哈哈")
+//啊哈哈
+//add
+
+self?.view.showToast(inMidView: error.desc)
+        }
+个人中心： 我的收益  企业认认证 没有  
+首页 houme整页  消息通知
+
+ const val USERAPI = "secms-api/" 李帅
+        const val MERCHATAPI = "merchat-api/" 潘海峰
+        const val ORDERAPI = "trade-api/"  刘振位
+
+UserDefaults.standard.string(forKey: kUserID)
+
+[DaonerSwiftSingleTon sharedInstance].userID
+
+
+
+NSString * isRealName = [[NSUserDefaults standardUserDefaults] objectForKey:@"kisCertification"];
+
+6217002390025457133 
+
+const val USERAPI = "secms-api/" 李帅
+        const val MERCHATAPI = "merchat-api/" 潘海峰
+        const val ORDERAPI = "trade-api/"  刘振位
+
+// pro 实名 发送验证码
+@implementation DaoheproIdenSendCodeRequest
+
+-(NSString *)agentId{
+    return  [DaonerSwiftSingleTon sharedInstance].userID;
+}
+
+- (NSString *)sendPhone{
+    
+    return [DaoHeProRequestTool encrypt:_sendPhone];
+}
+- (NSString *)sendType{
+
+    return @"SmsCertification";
+}
+
+-(NSString *)urlHost
+{
+    return @"secms-api/noresou/sendCode";
+}
+@end
+
+
+Wifi:
+63b3
+daohe2023.
+
+
+
+DHPROGD4642170125132756
+
+        bannerImaeV.image = UIImage.imageLoad_bundle(bundle: "DaonerSwiftMallModul", imageName: "gp_success")
+
+  DN_WINDOW
+
+
+
+
+stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
+
+
+
+"secms-api/"
+
+
+-(NSString *)agentId{
+    
+    return [DaonerSwiftSingleTon sharedInstance].userID
+;
+}
+if (![self.status isEqualToString:@"1"]) {
+        return;
+    }
+
+com.daonerProduct.DaonerDonkey
+公共密钥：C2 07 8E 4F 25 E1 78 2A AB 97 85 E8 B8 0D 1C 16 6A 75 57 0D EC 1C 04 2F 70 3D 17 2A 1A F5 A6 64 4D 1C 79 0F EA 46 6A 77 73 67 AB 0B 2C 69 D8 51 8B 0F 11 A9 9B CC 56 BE 51 0F 40 AD 0F 1D 62 5A DA 6B CA 1F 47 6F 26 A4 FC AC 51 CA C1 4C 59 52 AB F9 7D B1 39 95 B1 A5 61 94 ED C0 AC 9B 72 2F 6E 67 CB 49 46 0C D5 71 EF 98 63 98 93 AD 10 88 7C F3 16 D3 83 AA BC 68 3C A8 E4 81 0C DB BC 73 FC C7 6A C1 B4 19 E1 1D 80 DE 63 7B 2B 96 11 F0 BB DB FE 09 FD AD 34 98 82 D1 9A 14 A0 F3 A3 86 C8 2E FC 32 84 EF 0D C7 E9 FA AA DC 3E 22 AC 20 37 BE E2 A8 BD 16 35 A1 55 02 E7 FC F1 A2 96 DF 72 C0 C8 BC 1B 80 62 CB 76 40 8C D8 55 04 3B FF D7 0A 6A 19 0E 26 01 1A 6C 13 4A 3F 4D 30 AD 89 6F A6 3F 14 39 02 13 E5 C6 4C 02 B2 EB 6C 9C 0F B7 22 9E 71 44 2B 14 5C C5 4E 53 57 EF 25 8E B7
+SHA-1:89 81 D2 73 66 A3 BA 51 E4 B3 DE EC 47 E7 F0 84 83 D3 AF 64   
+
+
+BaoQuerySettleFlowSubSummarizeMode  merchantNetwork   merchantNetwork
+
+
+靠谱伙伴  乾刷 道合  驴卡卡  签收宝   道合宝 道合家 道合小秘书 道合Pro
+
+
+  
+孙元华   yh000000    http://47.105.74.86:9080/agentp-web/images/xmsysxy.html
+ 

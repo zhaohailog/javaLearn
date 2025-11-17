@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: orderservice # 微服务名称
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml # nacos统一配置管理文件后缀
+      server-addr: localhost:8848 # nacos地址
+  profiles:
+    active: dev  # 环境
+
+# 这个文件加载的时机比application.yml加载之前 （预加载文件）

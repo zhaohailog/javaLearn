@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gongchuang.mapper.BrandMapper">
+    <!--    方式1：处理数据库表column名和实体类属性名不统一的方式 -->
+    <!--    结果映射
+      column： 数据库表列名
+      property: 实体类属性名
+
+    -->
+    <resultMap id="brandResultMap" type="com.gongchuang.pojo.Brand">
+        <result column="company_name" property="companyName"/>
+        <result column="brand_name" property="name"/>
+        <result column="ordered" property="orderid"/>
+        <result column="description" property="descrption"/>
+
+    </resultMap>
+
+
+
+</mapper>

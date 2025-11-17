@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    Ioc核心配置，可以解耦，核心的是Ioc容器，将各种对象（Bean）放在容器中初始化和管理 -->
+
+<!--    1.Ioc核心配置文件配置步骤：-->
+<!--    1.1导入坐标，spring-context-->
+<!--    1.2创建配置文件applicationContext.xml-->
+<!--    1.3配置文件中配置bean-->
+
+<!--方式一：调用无参构造方法 -->
+<!--    bean配置参数：   -->
+<!--    id:名称（唯一，不可重复） call:bean对象路径 -->
+<!--    name: 别名，和id对应的是相同的-->
+<!--    scope: 范围（singleton：单例  prototype:非单例）-->
+    <bean id="bookService" name="bookService2 bookService3" class="com.gongchuang.service.impl.BookServiceImpl" scope="singleton">
+<!--        DI配置，对象传入配置-->
+<!--        property:属性配置标签-->
+<!--        name: 对应实现类的属性名称-->
+<!--        ref:对应的是要传入对象的bean的id-->
+        <property name="bookDao" ref="bookDao"></property>
+
+<!--        依赖注入 -> setter注入 -> 引用类型 (Spring建议的方式，老师说用Setter) -->
+<!--        <property name="userDao" ref="userDao"/>-->
+
+        <constructor-arg name="userDao" ref="userDao"/>
+    </bean>
+
+
+<!--    方式二： 静态工厂方式创建对象-->
+    <bean id="bookService1"  class="com.gongchuang.factory.BookServiceFactory" factory-method="getBookService">
+        <!--        DI配置，对象传入配置-->
+        <!--        property:属性配置标签-->
+        <!--        name: 对应实现类的属性名称-->
+        <!--        ref:对应的是要传入对象的bean的id-->
+        <property name="bookDao" ref="bookDao"></property>
+    </bean>
+
+<!--   方式三： 实例工厂-->
+<!--    不常用！！！-->
+    <bean id="bookServiceNoStaticFactory" class="com.gongchuang.factory.BookServiceNoStaticFactory"/>
+    <bean id="bookService4" factory-bean="bookServiceNoStaticFactory" factory-method="getBookService" />
+
+
+<!--    方式四： Spring提供的实例工厂-->
+<!--    常用！！！-->
+    <bean id="bookServiceFactoryBean" class="com.gongchuang.factory.BookServiceFactoryBean">
+<!--        这个属性，要放在BookServiceFactoryBean中么？？？？？ 是的-->
+        <property name="bookDao" ref="bookDao"></property>
+    </bean>
+
+<!--init-method: 配置初始化方法（指定）-->
+<!-- destroy-method：配置销毁的方法（指定）   -->
+    <bean id="bookDao" class="com.gongchuang.dao.impl.BookDaoImpl" scope="prototype" init-method="init"  destroy-method="destroy"/>
+    <bean id="userDao" class="com.gongchuang.dao.impl.UserDaoImpl" >
+<!--        依赖注入 -> setter方式 -> 普通类型（ref：引用类型  value: 基本类型） -->
+        <property name="connnectionCount" value="10" />
+<!--        <property name="connnectionUrl" value="赵海龙万福" />-->
+<!--        依赖注入 -> 构造器方式-->
+        <constructor-arg name="connnectionUrl" value="赵海龙万福" />
+    </bean>
+</beans>

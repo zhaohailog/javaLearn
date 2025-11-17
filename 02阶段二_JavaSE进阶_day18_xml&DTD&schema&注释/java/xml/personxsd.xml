@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--schema约束-->
+<persons  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.itheima.com"
+         xsi:schemaLocation="http://www.itheima.com person.xsd" >
+    <person id="101">
+        <name>张三</name>
+        <age>18</age>
+    </person>
+
+</persons>

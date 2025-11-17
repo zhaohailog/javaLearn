@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<script>
+    // 1.JSON数据（字符串）：JavaScript的对象语法；
+    // 由于语法简单，结构层次分明，常用于网络数据传输载体；
+    // 语法说明：最外层单引号，键必须双引号的字符串，值可以是-> 字符串、数字（浮点型）、boolean、数组、对象；
+
+    let JSONString = '{"name":"zhangsan","age":23,"address":["北京","上海","青岛"]}'
+
+    //2.js对象
+    let jsObject = {
+        name: 'zhangsan'
+    }
+
+    // 3.JSON字符串 转 JS对象
+    var parse = JSON.parse(JSONString);
+    // alert(parse)
+
+    // 4.js对象转JSON字符串
+    var s = JSON.stringify(parse);
+    alert(s)
+
+
+
+
+</script>
+
+</body>
+</html>

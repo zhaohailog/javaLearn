@@ -1,0 +1,64 @@
+
+# yaml优点：
+# 1.yml配置注重数据而不是格式。2.和脚本语言交互更加友好。3.易于阅读。
+
+# 优先级：
+# .properties > .yml > .yaml
+
+# yml文件格式：
+# 层级换行，低层和上层相比要多至少一个空格。 数据前要有一个空格
+
+
+# 项目中往后用yml格式的文件进行配置
+
+# 服务器端口号配置
+#server:
+#  port: 80
+
+# 日志级别配置
+#logging:
+#  level:
+#    root: warn
+
+
+
+# 多环境配置
+# 设置当前环境  还是以Maven的环境配置为主！！！
+spring:
+  profiles:
+    active: "${profile.active}"
+
+
+---
+# dev环境
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+
+hobbies:
+  name: 爱好
+  count: 4
+  types:
+    - 篮球
+    - Music
+    - 哎呦，你干嘛
+server:
+  port: 80
+---
+# pro环境
+spring:
+  config:
+    activate:
+      on-profile: pro
+hobbies:
+  name: 爱好
+  count: 5
+  types:
+    - 篮球
+    - Music
+    - 哎呦，你干嘛
+    - 唱、跳、Rap
+server:
+  port: 81

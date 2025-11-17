@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mp_db
+    username: root
+    password: 1475774058
+  main:
+    banner-mode: off
+
+decorator:
+  datasource:
+    p6spy:
+      # ???? ??sql????
+      log-format: "\ntime:%(executionTime) || sql De Yu Ju Shi:%(sql)\n"
+      # ??????
+     # logging: custom
+      # custom-appender-class: com.example.testinit.config.StdoutLogger
+mybatis-plus:
+  global-config:
+    banner: off

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!-- 本地方式引入（CDN方式，没啥用） -->
+<script src="js/axios-0.18.0.js"></script>
+
+<script>
+// get 请求
+//     axios({
+//         method:"get",
+//         url:"http://localhost:8080/ajax_demo/axiosServlet?username=" + 'zhangsan'
+//     }).then(function (resp) {
+//         alert(resp.data)
+//     })
+
+// axios请求，别名请求方式
+// axios.get("http://localhost:8080/ajax_demo/axiosServlet?username=" + 'zhangsan').then(function (resp) {
+//         alert(resp.data)
+//     })
+
+
+    // post 请求
+// axios({
+//     method:"post",
+//     url:"http://localhost:8080/ajax_demo/axiosServlet",
+//     data:"username=zhangsan"
+// }).then(function (resp) {
+//     alert(resp.data)
+// })
+
+// post请求，别名请求方式
+axios.post("http://localhost:8080/ajax_demo/axiosServlet","username=zhangsan").then(function (resp) {
+    alert(resp.data)
+})
+
+
+</script>
+
+
+
+</body>
+</html>

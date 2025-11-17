@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+<!--    xml因为约束，保证顺序等约束要求否则报错-->
+<!--    别名-->
+    <typeAliases>
+<!--     包扫描，避免繁琐   -->
+        <package name="com.gongchuang.pojo"/>
+    </typeAliases>
+<!--    环境，如dev pro test  随机配置和切换-->
+<!--    default: 默认环境-->
+    <environments default="development">
+        <environment id="development">
+<!--            事务管理 JDBC  当学了Spring后，Spring来管理-->
+            <transactionManager type="JDBC"/>
+<!--            数据库连接池 将来时Sping来-->
+            <dataSource type="POOLED">
+<!--                mysql数据库驱动-->
+                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+<!--                域名 端口链接-->
+                <property name="url" value="jdbc:mysql://localhost:3306/db1?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+<!--              数据库用户名-->
+                <property name="username" value="root"/>
+<!--                数据库密码-->
+                <property name="password" value="1475774058"/>
+            </dataSource>
+        </environment>
+<!-- test环境 -->
+        <environment id="test">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+                <property name="url" value="jdbc:mysql://localhost:3306/db_user?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+                <property name="username" value="root"/>
+                <property name="password" value="1475774058"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+<!--        <mapper resource="UserMapper.xml"/>-->
+<!--   包扫描，多个     -->
+        <package name="com.gongchuang.mapper"/>
+    </mappers>
+</configuration>

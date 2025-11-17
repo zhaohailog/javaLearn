@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.itheima.com" elementFormDefault="qualified">
+    <!--元素-->
+    <element name="persons">
+        <!--        复杂元素-->
+        <complexType>
+            <sequence>
+                <!--元素-->
+                <element name="person">
+                    <!--        复杂元素-->
+                    <complexType>
+                        <sequence>
+                            <element name="name" type="string"></element>
+                            <element name="age" type="string"></element>
+                        </sequence>
+                        <attribute name="id" type="string" use="required"></attribute>
+                    </complexType>
+                </element>
+            </sequence>
+
+        </complexType>
+    </element>
+</schema>
