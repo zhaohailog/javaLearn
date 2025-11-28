@@ -1,0 +1,19 @@
+logging:
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  level:
+    cn.itcast: debug
+spring:
+#  生产者消息确认（Publisher）
+  rabbitmq:
+    host: 47.105.104.196 # rabbitMQ的ip地址
+    port: 5672 # 端口
+    username: itcast
+    password: 123321
+    virtual-host: /
+#   publisher-confirm：correlated(异步回调) simple(同步回调，会堵塞线程)
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+#      返回错误消息开启。默认是false,如果是false,错误无回执
+      mandatory: true
