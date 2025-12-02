@@ -154,6 +154,49 @@ public class SpringAmqpTest {
 
 
 
+    // 发消息，延迟发送（让监听死信的confumer接收的消息）
+    @Test
+    public void testPublishTTLMsg() throws InterruptedException {
+        String message = "hello, RabbitMQ,I am dead letter message!";
+
+        Message msg = MessageBuilder
+                .withBody("啊哈哈".getBytes(StandardCharsets.UTF_8))
+                .setExpiration("5000") // 延迟时间
+                .build();
+        String exchangeName = "normal.exchange"; // 正常消息的交换机
+        String routingKey = "normal"; // 正常消息的routingKey
+        rabbitTemplate.convertAndSend(exchangeName, routingKey, msg);
+    }
+
+
+
+    // 延迟交换机（delay exchange）
+    @Test
+    public void testPublishDelayMsg() throws InterruptedException {
+        Message message = MessageBuilder
+                .withBody("我是delay消息".getBytes(StandardCharsets.UTF_8))
+                .setHeader("x-delay",5000) // 头，延迟时间
+                .build();
+        String exchangeName = "delay.direct";
+        String routingKey = "delay";
+        CorrelationData correlationData = new CorrelationData(UUID.randomUUID().toString());
+        rabbitTemplate.convertAndSend(exchangeName, routingKey, message,correlationData);
+    }
+
+
+
+    // 惰性队列（lazy queue）
+    @Test
+    public void testMyLazyMsg() throws InterruptedException {
+        Message message = MessageBuilder
+                .withBody("我是惰性队列发送的消息".getBytes(StandardCharsets.UTF_8))
+                .build();
+        rabbitTemplate.convertAndSend("myLazy.queue", message);
+    }
+
+
+
+
 
 
 

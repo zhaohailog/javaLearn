@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 // SpringAMQP消息本地重试次数耗尽的方案（将失败消息放在专门的交换机，让人工处理）
 @Configuration
 public class MyErrorMessageConfig {
-    
+
 
     // 交换机
     @Bean

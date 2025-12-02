@@ -19,6 +19,11 @@ public class CommonConfig implements ApplicationContextAware {
         RabbitTemplate rabbitTemplate = applicationContext.getBean(RabbitTemplate.class);
         // 2.添加callBack
         rabbitTemplate.setReturnCallback((message, i, s, s1, s2) -> {
+           if ( message.getMessageProperties().getReceivedDelay() >0){
+               // 有延迟，说明是个延迟队列
+               // delay exchange 是rabbitmq特殊的交换机，会有延迟，不会理解转发到对应的队列
+               return;
+           }
             log.info("publisher-return错误是：{},{},{},{},{},{}", message,i,s1,s2,s);
         });
     }
