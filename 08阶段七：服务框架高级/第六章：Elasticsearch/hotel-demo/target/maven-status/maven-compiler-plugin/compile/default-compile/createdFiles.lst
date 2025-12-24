@@ -1,0 +1,13 @@
+cn/itcast/hotel/service/impl/HotelService.class
+cn/itcast/hotel/controller/HotelContrller.class
+cn/itcast/hotel/pojo/HotelDoc.class
+cn/itcast/hotel/consts/MQConst.class
+cn/itcast/hotel/pojo/RequestParams.class
+cn/itcast/hotel/pojo/Hotel.class
+cn/itcast/hotel/HotelDemoApplication.class
+cn/itcast/hotel/HotelConsts.class
+cn/itcast/hotel/service/IHotelService.class
+cn/itcast/hotel/mq/HotelListener.class
+cn/itcast/hotel/config/MQConfig.class
+cn/itcast/hotel/mapper/HotelMapper.class
+cn/itcast/hotel/pojo/RequestResult.class
